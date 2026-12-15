@@ -1,6 +1,6 @@
-@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=15') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=15') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=15') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=17') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=17') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=17') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
 /* Design 04 - Clean White Minimal */
 :root{--green:#0e7a5c;--green-dark:#0b4f3a;--green-deep:#14532d;--gold:#b8860b;--ink:#1a1a1a;--muted:#5b5b5b;--line:#e7e7e7;--soft:#f4f8f6;--soft2:#eef5f1;--cream:#faf8f3;--radius:10px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,7 +25,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-
 .brand:hover{text-decoration:none}
 .brand img{height:56px;width:auto;object-fit:contain;flex:none}
 .brand-text{white-space:nowrap;line-height:1.15}
-.brand-name{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.brand-name{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;color:#0b4f3a}
 .brand-sub{display:block;font-size:.58rem;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:24px}
 .main-nav a{color:var(--ink);font-size:.95rem;white-space:nowrap}
@@ -331,7 +331,7 @@ figcaption{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-s
 .qr-footer-name{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(30px,4.5vw,52px);letter-spacing:2px;color:#0b4f3a;text-transform:uppercase;line-height:1.1}
 .qr-footer-sub{font-family:'Inter',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.34em;color:#b98a1d;text-transform:uppercase}
 .qr-footer-mission{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.05rem;color:#5a6b62;max-width:620px;margin-top:6px}
-.qr-footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:1000px;margin:44px auto 0;padding:36px 0 8px;border-top:1px solid #eadfc8;text-align:left}
+.qr-footer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px;max-width:680px;margin:44px auto 0;padding:36px 0 8px;border-top:1px solid #eadfc8;text-align:left}
 .qr-footer-grid h4{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;color:#0b4f3a;margin-bottom:12px}
 .qr-footer-grid ul{list-style:none;padding:0;margin:0}
 .qr-footer-grid li{margin-bottom:8px}
