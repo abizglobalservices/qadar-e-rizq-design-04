@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
       else if (!msg.value.trim()) problem = 'Please enter your message.';
       if (err) err.textContent = problem;
       if (problem) return;
-      if (ok) { ok.style.display = 'block'; ok.textContent = 'Thank you, ' + name.value.trim() + '. Your message has been received. We will reply soon. You can also call us on +92 321 4300144.'; }
+      if (ok) { ok.style.display = 'block'; ok.textContent = 'Thank you, ' + name.value.trim() + '. Your message has reached our hearts, and we will reply soon. If it is urgent, please call us on +92 321 4300144.'; }
       form.reset();
     });
   }
