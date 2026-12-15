@@ -304,11 +304,11 @@
         var vh = window.innerHeight || 800;
         var total = wrap.offsetHeight - vh;
         var prog = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-        fill.style.width = Math.round(prog * 100) + "%";
-        var ATS = [0.06, 0.32, 0.58, 0.84];
+        fill.style.width = Math.round(Math.min(1, prog / 0.92) * 100) + "%";
+        var ATS = [0.05, 0.30, 0.55, 0.80];
         pinCards.forEach(function (c, i) {
           var at = ATS[i] !== undefined ? ATS[i] : 0.06 + i * 0.26;
-          var local = Math.min(1, Math.max(0, (prog - at) / 0.14));
+          var local = Math.min(1, Math.max(0, (prog - at) / 0.12));
           var prevShown = i === 0 || shown[i - 1];
           if (local > 0 && !shown[i] && prevShown && (fullyInView(c) || prog > 0.96)) {
             shown[i] = true;
@@ -323,10 +323,23 @@
       window.addEventListener("scroll", pinCheck, { passive: true });
       window.addEventListener("resize", pinCheck);
       pinCheck();
-      /* safety: never leave pinned cards blank */
-      setTimeout(function () {
-        pinCards.forEach(function (c, i) { if (!shown[i]) { shown[i] = true; c.style.opacity = "1"; c.style.transform = "none"; c.style.filter = "none"; } });
-      }, 20000);
+      /* safety: reveal a card only if its scroll stage passed long ago and
+         it somehow stayed hidden, or the scene has been scrolled past.
+         Never reveal ahead of the scroll sequence. */
+      setInterval(function () {
+        var r = wrap.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        var total = wrap.offsetHeight - vh;
+        var prog = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+        var ATS2 = [0.05, 0.30, 0.55, 0.80];
+        pinCards.forEach(function (c, i) {
+          if (shown[i]) return;
+          var at = ATS2[i] !== undefined ? ATS2[i] : 0.05 + i * 0.25;
+          if (prog > at + 0.25 || r.bottom < vh * 0.5) {
+            shown[i] = true; c.style.opacity = "1"; c.style.transform = "none"; c.style.filter = "none";
+          }
+        });
+      }, 1000);
     }
   });
   /* --- Mobile bar fades away at the footer credit (Bilal WhatsApp pattern) --- */
