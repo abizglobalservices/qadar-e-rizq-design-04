@@ -1,6 +1,6 @@
-@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=25') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=25') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=25') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=26') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=26') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=26') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
 /* Design 04 - Clean White Minimal */
 :root{--green:#0e7a5c;--green-dark:#0b4f3a;--green-deep:#14532d;--gold:#b8860b;--ink:#1a1a1a;--muted:#5b5b5b;--line:#e7e7e7;--soft:#f4f8f6;--soft2:#eef5f1;--cream:#faf8f3;--radius:10px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -384,3 +384,8 @@ figcaption{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-s
 @media (max-width:640px){.qr-footer{padding-bottom:12px}.qr-footer-bottom{padding-bottom:10px}}
 /* mobile hero order (v25): image above text */
 @media (max-width:860px){.hero-img{order:-1}}
+/* footer hands tree (v26) */
+.qr-footer-grid{grid-template-columns:1fr auto 1fr}
+.qr-footer-tree{display:flex;align-items:center;justify-content:center}
+.qr-footer-tree img{height:280px;width:auto;max-width:100%}
+@media (max-width:760px){.qr-footer-grid{grid-template-columns:1fr 1fr}.qr-footer-tree{grid-column:1/-1;order:3}.qr-footer-tree img{height:215px}}
