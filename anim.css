@@ -311,3 +311,22 @@ h2.qr-head.qr-in::after,
     transition: opacity .55s ease-out, transform .55s ease-out;
   }
 }
+
+/* ================= BILAL ANIMATION SET (v6, ported from Bilal Hussain Legal Tech) =================
+   Word-by-word blur reveals, fully-in-view card reveals, pinned scroll scene,
+   glass header, footer-aware mobile bar fade. Same easing as Bilal:
+   cubic-bezier(.22,1,.36,1). Pre-states are set by anim.js only, so with
+   JavaScript off every word stays visible. */
+.qr-word{display:inline-block;will-change:opacity,transform,filter}
+.qr-words-host{animation:none !important}
+.qr-cont{will-change:opacity,transform,filter}
+.site-header{background:rgba(255,255,255,.82) !important;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.mobile-bar{transition:opacity .45s ease,transform .45s ease}
+.mobile-bar.qr-bar-hidden{opacity:0 !important;pointer-events:none !important;transform:translateY(12px)}
+/* pinned scroll scene (Home work cards) */
+.qr-pin-wrap{position:relative;width:100%}
+.qr-pinned{position:sticky;top:64px;min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center}
+.qr-pin-progress{height:4px;background:rgba(14,122,92,.15);border-radius:99px;margin:26px auto 0;max-width:520px;overflow:hidden}
+.qr-pin-progress i{display:block;height:100%;width:0;background:var(--green,#0e7a5c);border-radius:99px}
+.qr-pin-card{will-change:opacity,transform,filter}
+@media (max-width:1024px){.qr-pinned{position:static;min-height:0}.qr-pin-progress{display:none}}

@@ -1,13 +1,16 @@
+@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=6') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=6') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=6') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
 /* Design 04 - Clean White Minimal */
 :root{--green:#0e7a5c;--green-dark:#0b4f3a;--green-deep:#14532d;--gold:#b8860b;--ink:#1a1a1a;--muted:#5b5b5b;--line:#e7e7e7;--soft:#f4f8f6;--soft2:#eef5f1;--cream:#faf8f3;--radius:10px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:hidden;overflow-x:clip}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden;overflow-x:clip}
+body{font-family:'Inter',Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .wrap.narrow{max-width:820px}
-h1,h2{font-family:Georgia,'Times New Roman',serif}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.01em}
 .btn{display:inline-block;background:var(--green);color:#fff;padding:13px 32px;border-radius:8px;font-weight:700;border:1px solid var(--green);cursor:pointer;font:inherit}
 .btn:hover{background:var(--green-dark);color:#fff;text-decoration:none}
 .btn-outline:hover{background:var(--green-dark);color:#fff}
@@ -22,7 +25,7 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
 .brand:hover{text-decoration:none}
 .brand img{height:56px;width:auto;object-fit:contain;flex:none}
 .brand-text{white-space:nowrap;line-height:1.15}
-.brand-name{display:block;font-family:Georgia,serif;font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.brand-name{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 .brand-sub{display:block;font-size:.58rem;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:24px}
 .main-nav a{color:var(--ink);font-size:.95rem;white-space:nowrap}
@@ -50,7 +53,7 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
 .page-head h1{font-size:2.5rem;color:var(--green-deep);line-height:1.2}
 .page-head p{color:var(--muted);max-width:640px;margin:10px 0 0}
 .page-head .section-label{margin-bottom:10px}
-.head-title{font-family:Georgia,'Times New Roman',serif;font-size:2.5rem;color:var(--green-deep);line-height:1.2;margin-bottom:28px}
+.head-title{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:700;font-size:2.5rem;color:var(--green-deep);line-height:1.2;margin-bottom:28px}
 .head-lede{color:var(--muted);max-width:640px;margin:-16px 0 30px}
 .section.flush-top{padding-top:26px}
 /* Cards - Home work areas: photo-led editorial cards, the whole card is the link */
@@ -68,7 +71,7 @@ a.card:hover{text-decoration:none}
 .empty-state p{font-size:.9rem;max-width:230px}
 .work-media .empty-state{aspect-ratio:auto;height:100%;min-height:190px}
 /* Mission quote */
-.mission-quote{font-family:Georgia,serif;font-size:1.3rem;line-height:1.55;color:var(--green-deep);border-left:4px solid var(--green);padding:6px 0 6px 22px;margin:22px 0}
+.mission-quote{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:1.3rem;line-height:1.55;color:var(--green-deep);border-left:4px solid var(--green);padding:6px 0 6px 22px;margin:22px 0}
 /* CTA */
 .cta{text-align:center;padding:64px 0}
 .cta h2{font-size:1.9rem;margin-bottom:10px}
@@ -232,7 +235,7 @@ form input,form textarea{width:100%;padding:12px 14px;border:1px solid #cfd8d2;b
  .site-header,.site-footer,.mobile-bar,.trust,.page-head,.step-strip,.faq,.faq-title,.print-btn{display:none!important}
  .section{padding:0}
  .bank-card{border:1px solid #999;box-shadow:none}
- .bank-card::before{content:"Qadar-e-Rizq";display:block;font-family:Georgia,serif;font-size:1.4rem;text-align:center;margin-bottom:10px}
+ .bank-card::before{content:"Qadar-e-Rizq";display:block;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.4rem;text-align:center;margin-bottom:10px}
 }
 /* Final spot-check fixes (2026-12-01) */
 .gallery-item img.crop-top{object-position:center top}
@@ -241,7 +244,7 @@ form input,form textarea{width:100%;padding:12px 14px;border:1px solid #cfd8d2;b
 .ramadan-hero .wheat-cluster svg{width:52px;height:52px}
 .ramadan-hero .wheat-cluster svg.mid{width:74px;height:74px;color:var(--green)}
 .empty-state.hero-state .ramadan-hero-title{font-weight:700;font-size:1.15rem;color:var(--green-deep);max-width:540px}
-.empty-state.hero-state .ramadan-hero-mission{font-family:Georgia,'Times New Roman',serif;font-size:1.55rem;line-height:1.5;color:var(--green-deep);max-width:660px}
+.empty-state.hero-state .ramadan-hero-mission{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:1.55rem;line-height:1.5;color:var(--green-deep);max-width:660px}
 .empty-state.hero-state .ramadan-hero-facts{font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);max-width:640px}
 @media(max-width:640px){.empty-state.hero-state.ramadan-hero{aspect-ratio:auto;min-height:360px;padding:32px 20px}.empty-state.hero-state .ramadan-hero-mission{font-size:1.22rem}}
 /* Phone-review round (2026-12-02, Snow's phone review) */
@@ -298,3 +301,13 @@ form input,form textarea{width:100%;padding:12px 14px;border:1px solid #cfd8d2;b
 .faq-intro{color:var(--muted);margin-bottom:24px}
 /* About rail balance (2026-12-03): wider top-anchored crops so the photo rail ends with the text column */
 .about-media .about-img{aspect-ratio:8/5;object-position:center top}
+
+/* v6 typography refinement */
+body{font-size:16.5px}
+.hero h1{font-weight:800}
+.page-head h1{font-weight:800}
+.btn{font-weight:600;letter-spacing:.01em}
+.nav a,.main-nav a{font-weight:500}
+figcaption{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.02rem}
+.card-body h3,.work-text h3{font-weight:700}
+.eyebrow,.section-label{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:.14em}
