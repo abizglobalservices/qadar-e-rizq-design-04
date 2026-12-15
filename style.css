@@ -1,6 +1,6 @@
-@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=19') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=19') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=19') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=21') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=21') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=21') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
 /* Design 04 - Clean White Minimal */
 :root{--green:#0e7a5c;--green-dark:#0b4f3a;--green-deep:#14532d;--gold:#b8860b;--ink:#1a1a1a;--muted:#5b5b5b;--line:#e7e7e7;--soft:#f4f8f6;--soft2:#eef5f1;--cream:#faf8f3;--radius:10px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -357,3 +357,15 @@ figcaption{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-s
 @media (max-width:760px){.qr-footer-btns{align-items:center}}
 /* mobile bar always pinned (v19): keep footer credit clear of the bar */
 @media (max-width:640px){.qr-footer{padding-bottom:88px}}
+/* mobile footer placement (v20): Quick Links left, Contact right, side by side */
+@media (max-width:760px){
+  .qr-footer-grid{grid-template-columns:1fr 1fr;text-align:left;gap:20px}
+  .qr-footer-btns{align-items:flex-start}
+  .qr-fbtn{padding:9px 12px;font-size:.8rem;gap:7px}
+  .qr-fbtn svg{width:15px;height:15px}
+  .qr-footer-grid h4{font-size:1.02rem}
+}
+/* footer contact icon-only buttons (v21) */
+.qr-footer-btns{flex-direction:row;flex-wrap:wrap;gap:10px}
+.qr-fbtn{width:46px;height:46px;padding:0;border-radius:50%;justify-content:center}
+.qr-fbtn svg{width:20px;height:20px}
