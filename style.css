@@ -1,6 +1,6 @@
-@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=7') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=7') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=7') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=8') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=8') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=8') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
 /* Design 04 - Clean White Minimal */
 :root{--green:#0e7a5c;--green-dark:#0b4f3a;--green-deep:#14532d;--gold:#b8860b;--ink:#1a1a1a;--muted:#5b5b5b;--line:#e7e7e7;--soft:#f4f8f6;--soft2:#eef5f1;--cream:#faf8f3;--radius:10px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -311,3 +311,15 @@ body{font-size:16.5px}
 figcaption{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.02rem}
 .card-body h3,.work-text h3{font-weight:700}
 .eyebrow,.section-label{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:.14em}
+
+/* Preloader (v8) */
+.qr-preloader{position:fixed;inset:0;z-index:9999;background:#fdfbf7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .55s ease,visibility .55s ease}
+.qr-preloader.qr-done{opacity:0;visibility:hidden;pointer-events:none}
+.qr-preloader img{width:92px;height:92px;object-fit:contain;animation:qrPrePulse 1.6s ease-in-out infinite}
+.qr-preloader .qr-pre-name{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:1.7rem;letter-spacing:.06em;color:#0b4f3a;text-transform:uppercase}
+.qr-preloader .qr-pre-sub{font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.32em;color:#b98a1d;text-transform:uppercase;margin-top:-8px}
+.qr-preloader .qr-pre-line{width:180px;height:3px;background:rgba(14,122,92,.15);border-radius:99px;overflow:hidden;margin-top:8px}
+.qr-preloader .qr-pre-line i{display:block;height:100%;width:0;background:#0e7a5c;border-radius:99px;animation:qrPreFill 1.4s ease forwards}
+.qr-preloader .qr-pre-text{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1rem;color:#5a6b62}
+@keyframes qrPrePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes qrPreFill{from{width:0}to{width:100%}}

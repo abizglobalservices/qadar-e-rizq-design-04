@@ -330,3 +330,21 @@ h2.qr-head.qr-in::after,
 .qr-pin-progress i{display:block;height:100%;width:0;background:var(--green,#0e7a5c);border-radius:99px}
 .qr-pin-card{will-change:opacity,transform,filter}
 @media (max-width:1024px){.qr-pinned{position:static;min-height:0}.qr-pin-progress{display:none}}
+/* pinned scene fit: whole scene must sit inside the viewport so no card is ever half-cut */
+.qr-pinned{padding-top:18px;padding-bottom:18px}
+.qr-pinned .section-label{margin-bottom:12px}
+.qr-pinned .cards{gap:16px}
+.qr-pinned .card-img{height:158px;object-fit:cover;width:100%}
+.qr-pinned .card-body{padding:12px 16px}
+.qr-pinned .card-body h3{font-size:1.12rem;margin-bottom:3px}
+.qr-pinned .card-body p{font-size:.92rem;line-height:1.45}
+.qr-pinned .qr-pin-progress{margin-top:16px}
+.qr-pinned .empty-state{height:158px;min-height:0}
+/* pinned scene compact v2: second row must fully fit the viewport */
+.qr-pinned .card-img{height:132px}
+.qr-pinned .empty-state{height:132px !important;min-height:0 !important;padding:10px 14px !important;overflow:hidden}
+.qr-pinned .empty-state .ic,.qr-pinned .empty-state svg{width:30px !important;height:30px !important}
+.qr-pinned .card-body{padding:10px 16px 12px}
+.qr-pinned .card-body p{font-size:.88rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qr-pinned .cards{gap:14px}
+.qr-pinned .section-label{margin-bottom:10px}

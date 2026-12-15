@@ -4,6 +4,27 @@
 (function () {
   'use strict';
   document.body.classList.add('qr-anim');
+  /* Preloader: shows once per session, hides on load with safety timeout */
+  (function () {
+    var pre = document.getElementById('qrPreloader');
+    if (!pre) return;
+    var seen = false;
+    try { seen = sessionStorage.getItem('qr-preloaded') === '1'; } catch (e) {}
+    if (seen) { pre.classList.add('qr-done'); setTimeout(function(){ pre.remove(); }, 60); return; }
+    try { sessionStorage.setItem('qr-preloaded', '1'); } catch (e) {}
+    var start = Date.now();
+    function hide() {
+      var wait = Math.max(0, 650 - (Date.now() - start));
+      setTimeout(function () {
+        pre.classList.add('qr-done');
+        setTimeout(function () { if (pre.parentNode) pre.remove(); }, 600);
+      }, wait);
+    }
+    if (document.readyState === 'complete') hide();
+    else window.addEventListener('load', hide);
+    setTimeout(hide, 3500);
+  })();
+
 
   /* ---------- 6. Header shadow on scroll ---------- */
   /* The mobile bar has NO scroll behaviour (Snow's order, 2026-12-03): it is
@@ -287,7 +308,7 @@
         pinCards.forEach(function (c, i) {
           var at = 0.08 + i * 0.2;
           var local = Math.min(1, Math.max(0, (prog - at) / 0.16));
-          if (local > 0 && !shown[i]) {
+          if (local > 0 && !shown[i] && (fullyInView(c) || prog > 0.92)) {
             shown[i] = true;
             c.style.transition = "opacity .7s " + EASE + ", transform .7s " + EASE + ", filter .7s " + EASE;
             c.style.opacity = "1";
