@@ -20,9 +20,12 @@
         setTimeout(function () { if (pre.parentNode) pre.remove(); }, 600);
       }, wait);
     }
-    if (document.readyState === 'complete') hide();
-    else window.addEventListener('load', hide);
-    setTimeout(hide, 3500);
+    var heroImg = document.querySelector('.hero-img');
+    function heroReady() { return !heroImg || (heroImg.complete && heroImg.naturalWidth > 0); }
+    function hideWhenReady() { if (heroReady()) hide(); else setTimeout(hideWhenReady, 120); }
+    if (document.readyState === 'complete') hideWhenReady();
+    else window.addEventListener('load', hideWhenReady);
+    setTimeout(hide, 6000);
   })();
 
 
