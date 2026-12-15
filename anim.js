@@ -350,7 +350,7 @@
     var waFloat = document.querySelector(".qr-wa-float");
     var cio = new IntersectionObserver(function (entries) {
       var vis = entries.some(function (e) { return e.isIntersecting; });
-      barEl.classList.toggle("qr-bar-hidden", vis);
+      /* mobile bar stays pinned at all times (Sardar, v19) */
       if (waFloat) waFloat.classList.toggle("qr-wa-hidden", vis);
     }, { threshold: 0.4 });
     cio.observe(credit);
