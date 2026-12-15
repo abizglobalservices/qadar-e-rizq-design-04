@@ -347,9 +347,11 @@
     var barEl = document.querySelector(".mobile-bar");
     var credit = document.querySelector(".footer-bottom");
     if (!barEl || !credit || !("IntersectionObserver" in window)) return;
+    var waFloat = document.querySelector(".qr-wa-float");
     var cio = new IntersectionObserver(function (entries) {
       var vis = entries.some(function (e) { return e.isIntersecting; });
       barEl.classList.toggle("qr-bar-hidden", vis);
+      if (waFloat) waFloat.classList.toggle("qr-wa-hidden", vis);
     }, { threshold: 0.4 });
     cio.observe(credit);
   });
