@@ -1,8 +1,8 @@
 /* Design 04 - Clean White Minimal */
 :root{--green:#0e7a5c;--green-dark:#0b4f3a;--green-deep:#14532d;--gold:#b8860b;--ink:#1a1a1a;--muted:#5b5b5b;--line:#e7e7e7;--soft:#f4f8f6;--soft2:#eef5f1;--cream:#faf8f3;--radius:10px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:hidden}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+html{overflow-x:hidden;overflow-x:clip}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
