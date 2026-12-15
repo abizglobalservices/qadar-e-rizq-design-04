@@ -1,0 +1,313 @@
+/* Qadar-e-Rizq Design 04 - Animations layer (Chat 3, panel-approved list, 2026-12-01)
+   Rules baked in:
+   - Content is fully visible by default. This file never hides content behind a
+     scroll trigger or a JS gate. Motion is decoration on top of visible content.
+   - NO prefers-reduced-motion gating anywhere in this file.
+   - Transforms and opacity only. No layout-thrashing properties, no libraries.
+   - With JavaScript disabled the page is complete: load-in keyframes are CSS-only,
+     FAQ answers are visible (see .faq-a override), the mobile bar stays in place. */
+
+/* ---------- 1. Hero load-in (Home hero + inner page heads + mission quote) ---------- */
+@keyframes qrLoadIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes qrLoadInPhoto {
+  from { opacity: 0; transform: translateY(10px) scale(1.015); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero h1,
+.page-head h1 {
+  animation: qrLoadIn .55s ease-out both;
+}
+.hero-sub,
+.page-head p {
+  animation: qrLoadIn .55s ease-out .08s both;
+}
+.hero-actions {
+  animation: qrLoadIn .55s ease-out .16s both;
+}
+.mission-quote {
+  animation: qrLoadIn .6s ease-out .1s both;
+}
+
+/* ---------- Detail pages (expansion): hero photo / designed hero-state load-in, photo-row hover ---------- */
+/* Load-in only here - the ken-burns treatment stays on the Home hero photo only.
+   The Ramadan page's designed hero-state gets the same gentle load-in; no imagery is added to it. */
+.detail-hero,
+.empty-state.hero-state {
+  animation: qrLoadInPhoto .6s ease-out both;
+}
+.photo-row img {
+  transition: transform .5s ease, filter .5s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .photo-row figure:hover img {
+    transform: scale(1.02);
+    filter: brightness(1.04);
+  }
+}
+.photo-row figure:active img {
+  transform: scale(.99);
+}
+
+/* ---------- 8. Hero photo treatment: very slow gentle ken-burns, hero photo only ---------- */
+@keyframes qrKenBurns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.045); }
+}
+.hero-img {
+  animation: qrLoadInPhoto .6s ease-out both, qrKenBurns 26s ease-in-out .6s infinite alternate;
+}
+
+/* ---------- 2. Button and card micro-interactions ---------- */
+.btn,
+.nav-donate,
+.filters button,
+.link-arrow {
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease,
+              transform .25s ease, box-shadow .25s ease;
+}
+.card,
+.work-row,
+.strip-grid .block,
+.chairman-card,
+.bank-card,
+.step-strip,
+.locality {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn:active,
+.nav-donate:active,
+.filters button:active {
+  transform: translateY(0) scale(.98);
+}
+.card:active,
+.work-row:active {
+  transform: scale(.995);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover,
+  .nav-donate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(11, 79, 58, .22);
+  }
+  .card:hover,
+  .work-row:hover,
+  .chairman-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, .09);
+  }
+  .strip-grid .block:hover,
+  .step-strip:hover,
+  .locality:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .07);
+  }
+}
+
+/* ---------- 6. Header shadow on scroll (class added by anim.js; no-JS = no shadow, header intact) ---------- */
+.site-header {
+  transition: box-shadow .25s ease;
+}
+.site-header.qr-scrolled {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .09);
+}
+
+/* ---------- 7. Section heading underline draw-in (decoration only; heading text always visible) ---------- */
+h2.qr-head,
+.section-label.qr-head {
+  position: relative;
+}
+h2.qr-head::after,
+.section-label.qr-head::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 8px;
+  background: var(--green, #0e7a5c);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .55s ease-out;
+}
+/* Centred headings keep their rule centred */
+.cta h2.qr-head::after,
+.step-strip h2.qr-head::after,
+.page-head h2.qr-head::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+h2.qr-head.qr-in::after,
+.section-label.qr-head.qr-in::after {
+  transform: scaleX(1);
+}
+
+/* ---------- 3. Gallery: tile hover zoom (desktop) + lightbox fades / crossfade ---------- */
+.gallery-item .tile {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.gallery-item .tile img {
+  transition: transform .5s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item .tile:hover img,
+  .gallery-item .tile:focus-visible img {
+    transform: scale(1.05);
+  }
+}
+.gallery-item .tile:active img {
+  transform: scale(.99);
+}
+@keyframes qrLbFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes qrLbImgIn {
+  from { opacity: 0; transform: scale(.985); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.lightbox:not([hidden]) {
+  animation: qrLbFade .22s ease-out;
+}
+.lightbox.qr-lb-closing {
+  opacity: 0;
+  transition: opacity .18s ease-in;
+  animation: none;
+}
+.lightbox img.qr-lb-img-in {
+  animation: qrLbImgIn .28s ease-out;
+}
+.lb-close, .lb-prev, .lb-next {
+  transition: transform .2s ease, opacity .2s ease;
+}
+.lb-close:active, .lb-prev:active, .lb-next:active {
+  transform: scale(.9);
+}
+
+/* ---------- 4. FAQ accordion (Donate FAQ + new FAQ page, same .faq-* classes) ---------- */
+/* With JS disabled every answer is visible: this override beats style.css display:none,
+   and anim.js collapses closed items with inline styles only when JS is running. */
+.faq-a {
+  display: block;
+  overflow: hidden;
+}
+.faq-q {
+  transition: background-color .25s ease, color .25s ease;
+}
+.faq-q:active {
+  transform: scale(.995);
+}
+
+/* ---------- 5. Sticky mobile action bar: TRULY STICKY (Snow's order, 2026-12-03) ---------- */
+/* The bar has NO scroll behaviour in this layer: no slide-in, no slide-away, no transform.
+   It is simply always fixed in place by style.css, from page load to footer.
+   Only the tap feedback on its links remains. */
+.mobile-bar a {
+  transition: background-color .25s ease, transform .15s ease;
+}
+.mobile-bar a:active {
+  transform: scale(.97);
+}
+
+/* ---------- 6b. Mobile hamburger menu: smooth open/close (anim layer only) ----------
+   The build toggles .open on .main-nav (script.js). Below 900px the panel is kept
+   rendered but faded/slid out instead of display:none, so the toggle animates.
+   With JavaScript off the panel stays hidden exactly as the stock build leaves it,
+   and the menu links remain reachable through the footer, as today. */
+@media (max-width: 900px) {
+  .main-nav {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  }
+  .main-nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+}
+
+/* ================= DESKTOP STRENGTHENING (2026-12-03, Snow's desktop order) =================
+   Everything in this section is scoped to wide, hover-capable screens.
+   Mobile and tablet rendering and behaviour are exactly as before. */
+@keyframes qrLoadInTall {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  /* 1 + 5. Staggered entrance: Home hero and every inner page head */
+  .hero h1,
+  .page-head h1,
+  .head-title {
+    animation: qrLoadInTall .7s ease-out both;
+  }
+  .hero-sub,
+  .page-head p,
+  .head-lede {
+    animation: qrLoadInTall .7s ease-out .12s both;
+  }
+  .hero-actions {
+    animation: qrLoadInTall .7s ease-out .24s both;
+  }
+  .hero-img {
+    animation: qrLoadInPhoto .7s ease-out .18s both, qrKenBurns 26s ease-in-out .7s infinite alternate;
+  }
+  .detail-hero,
+  .empty-state.hero-state {
+    animation: qrLoadInPhoto .7s ease-out .15s both;
+  }
+  .mission-quote {
+    animation: qrLoadInTall .7s ease-out .3s both;
+  }
+
+  /* 3. Desktop hover life, more pronounced */
+  .btn:hover,
+  .nav-donate:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(11, 79, 58, .25);
+  }
+  .card:hover,
+  .work-row:hover,
+  .chairman-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 36px rgba(0, 0, 0, .11);
+  }
+  .card .card-img,
+  .work-media img {
+    transition: transform .5s ease;
+  }
+  .card:hover .card-img {
+    transform: scale(1.06);
+  }
+  .work-row:hover .work-media img {
+    transform: scale(1.05);
+  }
+  .gallery-item .tile:hover img,
+  .gallery-item .tile:focus-visible img {
+    transform: scale(1.07);
+  }
+  .photo-row figure:hover img {
+    transform: scale(1.04);
+  }
+
+  /* 2. Scroll-into-view fade-up. The .qr-reveal pre-state is set by anim.js,
+     and only on desktop, so with JavaScript off nothing is ever hidden. */
+  .qr-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .qr-reveal.qr-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .55s ease-out, transform .55s ease-out;
+  }
+}
