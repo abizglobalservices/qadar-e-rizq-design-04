@@ -1,6 +1,6 @@
-@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=27') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=27') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=27') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter';src:url('assets/fonts/Inter.woff2?v=28') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay.woff2?v=28') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-italic.woff2?v=28') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
 /* Design 04 - Clean White Minimal */
 :root{--green:#0e7a5c;--green-dark:#0b4f3a;--green-deep:#14532d;--gold:#b8860b;--ink:#1a1a1a;--muted:#5b5b5b;--line:#e7e7e7;--soft:#f4f8f6;--soft2:#eef5f1;--cream:#faf8f3;--radius:10px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -402,3 +402,11 @@ figcaption{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-s
 .qr-cbtn-wa:hover{background:#1eb856}
 .qr-address-line{margin-top:4px}
 @media (max-width:560px){.qr-contact-btns{grid-template-columns:1fr}}
+/* about key points (v28) */
+.qr-keypoints{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 22px}
+.qr-kp{background:#f2f8f3;border:1px solid #dcebe0;border-left:4px solid #0e7a5c;border-radius:12px;padding:14px 16px}
+.qr-kp svg{width:24px;height:24px;color:#0e7a5c;margin-bottom:6px}
+.qr-kp strong{display:block;font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;color:#0b4f3a;line-height:1.3}
+.qr-kp span{display:block;font-size:.88rem;color:#41534d;line-height:1.45;margin-top:3px}
+.about-aim{font-size:1.12rem;color:#0b4f3a}
+@media (max-width:560px){.qr-keypoints{grid-template-columns:1fr}}
