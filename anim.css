@@ -368,3 +368,6 @@ h2.qr-head.qr-in::after,
   .qr-pinned .card-body p{font-size:.8rem}
   .qr-pinned .card-body h3{font-size:.98rem}
 }
+/* photo-break banner: shorter height (v11) */
+.photo-break img{height:340px;object-fit:cover;object-position:center 42%;width:100%;display:block}
+@media (max-width:640px){.photo-break img{height:200px}}
