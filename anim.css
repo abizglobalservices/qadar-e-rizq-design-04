@@ -348,3 +348,23 @@ h2.qr-head.qr-in::after,
 .qr-pinned .card-body p{font-size:.88rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .qr-pinned .cards{gap:14px}
 .qr-pinned .section-label{margin-bottom:10px}
+/* pinned scene v9: vh-sized so the whole scene fits shorter laptop screens too */
+.qr-pinned{padding-top:10px;padding-bottom:10px}
+.qr-pinned .card-img{height:17vh;min-height:104px}
+.qr-pinned .empty-state{height:17vh !important;min-height:104px !important}
+.qr-pinned .card-body{padding:8px 16px 10px}
+.qr-pinned .card-body h3{font-size:1.05rem;margin-bottom:2px}
+.qr-pinned .card-body p{font-size:.85rem;line-height:1.38;-webkit-line-clamp:2}
+.qr-pinned .cards{gap:12px}
+.qr-pinned .section-label{margin-bottom:8px}
+.qr-pinned .qr-pin-progress{margin-top:12px}
+.qr-pinned .card-panel{height:17vh;min-height:104px;aspect-ratio:auto;padding:10px 14px}
+.qr-pinned .card-panel svg{width:26px;height:26px}
+.qr-pinned .card-panel svg.mid{width:34px;height:34px}
+.qr-pinned .card-panel p{font-size:.92rem;margin-top:4px}
+.qr-pinned .card{align-self:start}
+@media (max-height:820px){
+  .qr-pinned .card-img,.qr-pinned .card-panel{height:15vh;min-height:96px}
+  .qr-pinned .card-body p{font-size:.8rem}
+  .qr-pinned .card-body h3{font-size:.98rem}
+}

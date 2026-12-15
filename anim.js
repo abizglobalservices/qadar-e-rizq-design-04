@@ -285,7 +285,7 @@
       pinSection.parentNode.insertBefore(wrap, pinSection);
       wrap.appendChild(pinSection);
       pinSection.classList.add("qr-pinned");
-      wrap.style.height = "240vh";
+      wrap.style.height = "340vh";
       var bar = document.createElement("div");
       bar.className = "qr-pin-progress";
       bar.innerHTML = "<i></i>";
@@ -294,8 +294,8 @@
       pinCards.forEach(function (c) {
         c.classList.add("qr-pin-card");
         c.style.opacity = "0";
-        c.style.transform = "translateY(36px) scale(.94)";
-        c.style.filter = "blur(6px)";
+        c.style.transform = "translateY(48px) scale(.92)";
+        c.style.filter = "blur(8px)";
       });
       var shown = pinCards.map(function () { return false; });
       function pop(p) { return 1 - Math.pow(1 - p, 3); }
@@ -305,17 +305,19 @@
         var total = wrap.offsetHeight - vh;
         var prog = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
         fill.style.width = Math.round(prog * 100) + "%";
+        var ATS = [0.06, 0.32, 0.58, 0.84];
         pinCards.forEach(function (c, i) {
-          var at = 0.08 + i * 0.2;
-          var local = Math.min(1, Math.max(0, (prog - at) / 0.16));
-          if (local > 0 && !shown[i] && (fullyInView(c) || prog > 0.92)) {
+          var at = ATS[i] !== undefined ? ATS[i] : 0.06 + i * 0.26;
+          var local = Math.min(1, Math.max(0, (prog - at) / 0.14));
+          var prevShown = i === 0 || shown[i - 1];
+          if (local > 0 && !shown[i] && prevShown && (fullyInView(c) || prog > 0.96)) {
             shown[i] = true;
-            c.style.transition = "opacity .7s " + EASE + ", transform .7s " + EASE + ", filter .7s " + EASE;
+            c.style.transition = "opacity .8s " + EASE + ", transform .8s " + EASE + ", filter .8s " + EASE;
             c.style.opacity = "1";
             c.style.transform = "none";
             c.style.filter = "none";
           }
-          if (prog >= 0.98 && !shown[i]) { shown[i] = true; c.style.opacity = "1"; c.style.transform = "none"; c.style.filter = "none"; }
+          if (prog >= 0.99 && !shown[i]) { shown[i] = true; c.style.opacity = "1"; c.style.transform = "none"; c.style.filter = "none"; }
         });
       }
       window.addEventListener("scroll", pinCheck, { passive: true });
